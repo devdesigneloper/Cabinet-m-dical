@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet Médical | العيادة الطبية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2c5fad;
+            --secondary-blue: #e0f2fe;
+            --medical-green: #10b981;
+            --accent-gray: #f8fafc;
+        }
+        body {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .fr { font-family: 'Poppins', sans-serif; direction: ltr; }
+        .hero-gradient {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(37, 211, 102, 0.3);
+        }
+        .nav-link:after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width .3s;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        input, select, textarea {
+            border: 1px solid #e2e8f0;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-blue);
+            ring: 2px solid var(--secondary-blue);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header / Navigation -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <div class="bg-blue-600 p-2 rounded-lg text-white">
+                    <i class="fas fa-stethoscope text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-blue-900 tracking-tight">Cabinet Médical</span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 space-x-reverse text-sm font-bold">
+                <a href="#home" class="nav-link text-blue-900">الرئيسية</a>
+                <a href="#booking" class="nav-link text-blue-900">حجز موعد</a>
+                <a href="#services" class="nav-link text-blue-900">خدماتنا</a>
+            </nav>
+
+            <a href="tel:0553413607" class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-bold text-sm">
+                0553 41 36 07 <i class="fas fa-phone mr-1"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient pt-32 pb-20 px-4 border-b border-blue-50">
+        <div class="container mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 text-right">
+                <span class="bg-blue-200 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">مرحباً بكم في عيادتنا</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-blue-950 mt-4 leading-tight">
+                    احجز موعدك الطبي <br><span class="text-blue-600">بسهولة وأمان</span>
+                </h1>
+                <p class="mt-6 text-slate-600 text-lg leading-relaxed max-w-xl">
+                    يرجى ملء الاستبيان أدناه وسنقوم بتأكيد موعدك عبر الواتساب مباشرة.
+                    <br><span class="fr italic block mt-2">Veuillez remplir le formulaire ci-dessous pour confirmer votre rendez-vous via WhatsApp.</span>
+                </p>
+                <div class="mt-8 flex items-center text-blue-800 font-bold">
+                    <i class="fas fa-arrow-down animate-bounce ml-2"></i>
+                    انتقل لملء البيانات
+                </div>
+            </div>
+            <div class="md:w-1/2 mt-12 md:mt-0">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800" alt="Doctor Consultation" class="rounded-3xl shadow-xl border-4 border-white">
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="booking" class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <div class="bg-slate-50 rounded-3xl p-8 md:p-12 shadow-inner border border-slate-100">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-blue-950 mb-2">استمارة حجز موعد / Formulaire de RDV</h2>
+                    <p class="text-slate-500">سيتم إرسال هذه البيانات مباشرة إلى الطبيب</p>
+                </div>
+
+                <form id="appointmentForm" class="space-y-6 text-right">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- الاسم -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">الاسم الكامل / Nom Complet</label>
+                            <input type="text" id="userName" required placeholder="أدخل اسمك" class="w-full px-4 py-3 rounded-xl bg-white focus:ring-2 focus:ring-blue-100 transition">
+                        </div>
+                        <!-- الهاتف -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">رقم الهاتف / Téléphone</label>
+                            <input type="tel" id="userPhone" required placeholder="05XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-white focus:ring-2 focus:ring-blue-100 transition">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- نوع الخدمة -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">نوع الاستشارة / Type de Consultation</label>
+                            <select id="serviceType" class="w-full px-4 py-3 rounded-xl bg-white focus:ring-2 focus:ring-blue-100 transition">
+                                <option value="طب عام">طب عام / Médecine Générale</option>
+                                <option value="فحص متخصص">فحص متخصص / Examen Spécialisé</option>
+                                <option value="متابعة مرض مزمن">متابعة مرض مزمن / Suivi Chronique</option>
+                                <option value="طب الأطفال">طب الأطفال / Pédiatrie</option>
+                                <option value="أخرى">أخرى / Autre</option>
+                            </select>
+                        </div>
+                        <!-- التاريخ المفضل -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">التاريخ المفضل / Date Souhaitée</label>
+                            <input type="date" id="prefDate" required class="w-full px-4 py-3 rounded-xl bg-white focus:ring-2 focus:ring-blue-100 transition">
+                        </div>
+                    </div>
+
+                    <!-- ملاحظات إضافية -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ملاحظات أو أعراض / Notes ou Symptômes</label>
+                        <textarea id="userNotes" rows="3" placeholder="اكتب باختصار سبب الزيارة..." class="w-full px-4 py-3 rounded-xl bg-white focus:ring-2 focus:ring-blue-100 transition"></textarea>
+                    </div>
+
+                    <!-- WhatsApp Submit Button -->
+                    <button type="button" onclick="sendToWhatsApp()" class="whatsapp-btn w-full text-white py-4 rounded-2xl font-bold text-xl flex items-center justify-center shadow-lg mt-8">
+                        <i class="fab fa-whatsapp ml-3 text-2xl"></i>
+                        تأكيد الحجز وإرسال / Confirmer le RDV
+                    </button>
+                    <p class="text-center text-xs text-slate-400 mt-4">عند الضغط، سيفتح تطبيق واتساب لإتمام الحجز</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services Section -->
+    <section id="services" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-blue-950 mb-4">خدماتنا الطبية / Nos Services</h2>
+                <p class="text-slate-600">نقدم رعاية صحية شاملة لجميع أفراد العائلة</p>
+                <div class="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transition duration-300">
+                    <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6">
+                        <i class="fas fa-user-md text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">الطب العام</h3>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">استشارات طبية شاملة، تشخيص الأمراض الحادة، وتوجيه المرضى للفحوصات اللازمة.</p>
+                    <div class="fr border-t border-slate-50 pt-4 text-xs font-semibold text-blue-500 italic">
+                        Médecine Générale: Consultations complètes et diagnostics.
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transition duration-300">
+                    <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 mb-6">
+                        <i class="fas fa-baby text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">طب الأطفال</h3>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">متابعة نمو الأطفال، التطعيمات، وعلاج أمراض الطفولة الشائعة بعناية فائقة.</p>
+                    <div class="fr border-t border-slate-50 pt-4 text-xs font-semibold text-blue-500 italic">
+                        Pédiatrie: Suivi de croissance et vaccinations infantiles.
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transition duration-300">
+                    <div class="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center text-red-600 mb-6">
+                        <i class="fas fa-heartbeat text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">الأمراض المزمنة</h3>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">متابعة دقيقة لمرضى السكري والضغط لضمان استقرار حالتهم الصحية وتجنب المضاعفات.</p>
+                    <div class="fr border-t border-slate-50 pt-4 text-xs font-semibold text-blue-500 italic">
+                        Maladies Chroniques: Suivi du diabète et de l'hypertension.
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transition duration-300">
+                    <div class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600 mb-6">
+                        <i class="fas fa-microscope text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">الفحوصات المخبرية</h3>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">تنسيق وتوجيه لإجراء كافة التحاليل الطبية والفحوصات المخبرية الضرورية.</p>
+                    <div class="fr border-t border-slate-50 pt-4 text-xs font-semibold text-blue-500 italic">
+                        Analyses Médicales: Coordination des examens de laboratoire.
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transition duration-300">
+                    <div class="w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600 mb-6">
+                        <i class="fas fa-notes-medical text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">الشهادات الطبية</h3>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">إصدار الشهادات الطبية المدرسية، الرياضية، وشهادات الكفاءة المهنية.</p>
+                    <div class="fr border-t border-slate-50 pt-4 text-xs font-semibold text-blue-500 italic">
+                        Certificats Médicaux: Scolaires, sportifs et aptitude au travail.
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transition duration-300">
+                    <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center text-teal-600 mb-6">
+                        <i class="fas fa-syringe text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">الإسعافات الأولية</h3>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">التعامل مع الإصابات الطفيفة، الجروح، وتقديم الرعاية الأولية العاجلة.</p>
+                    <div class="fr border-t border-slate-50 pt-4 text-xs font-semibold text-blue-500 italic">
+                        Premiers Soins: Traitement des blessures et soins d'urgence.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-blue-50 p-6 rounded-2xl text-center border border-blue-100">
+                    <i class="fas fa-clock text-blue-600 mb-4 text-xl"></i>
+                    <h4 class="font-bold mb-2">ساعات العمل</h4>
+                    <p class="text-sm text-slate-500">الأحد - الخميس: 08:00 - 17:00</p>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-2xl text-center border border-blue-100">
+                    <i class="fas fa-map-marker-alt text-blue-600 mb-4 text-xl"></i>
+                    <h4 class="font-bold mb-2">الموقع</h4>
+                    <p class="text-sm text-slate-500">شارع العيادات، الجزائر</p>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-2xl text-center border border-blue-100">
+                    <i class="fas fa-shield-alt text-blue-600 mb-4 text-xl"></i>
+                    <h4 class="font-bold mb-2">خصوصية تامة</h4>
+                    <p class="text-sm text-slate-500">بياناتكم محمية وسرية دائماً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-10 border-t border-slate-100 text-center">
+        <div class="container mx-auto px-4">
+            <p class="text-blue-900 font-bold mb-2">Cabinet Médical</p>
+            <p class="text-slate-400 text-sm">© 2024 جميع الحقوق محفوظة | 0553413607</p>
+        </div>
+    </footer>
+
+    <!-- Script to handle WhatsApp Logic -->
+    <script>
+        function sendToWhatsApp() {
+            // Get form values
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+            const service = document.getElementById('serviceType').value;
+            const date = document.getElementById('prefDate').value;
+            const notes = document.getElementById('userNotes').value;
+
+            // Basic validation
+            if (!name || !phone || !date) {
+                alert('يرجى ملء جميع الحقول الإجبارية / Veuillez remplir les champs obligatoires');
+                return;
+            }
+
+            // WhatsApp Phone Number
+            const whatsappNumber = "213553413607";
+
+            // Format message
+            const message = `*طلب حجز موعد جديد*%0A` +
+                            `--------------------------%0A` +
+                            `*الاسم:* ${name}%0A` +
+                            `*الهاتف:* ${phone}%0A` +
+                            `*الخدمة:* ${service}%0A` +
+                            `*التاريخ المفضل:* ${date}%0A` +
+                            `*ملاحظات:* ${notes || 'لا يوجد'}%0A` +
+                            `--------------------------%0A` +
+                            `_أرسل من الموقع الإلكتروني للعيادة_`;
+
+            // Open WhatsApp
+            window.location.href = `https://wa.me/${whatsappNumber}?text=${message}`;
+        }
+    </script>
+
+</body>
+</html>
